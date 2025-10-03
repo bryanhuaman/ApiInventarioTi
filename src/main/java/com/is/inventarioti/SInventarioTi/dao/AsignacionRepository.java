@@ -1,0 +1,49 @@
+package com.is.inventarioti.SInventarioTi.dao;
+
+import com.is.inventarioti.SInventarioTi.Dto.AsignacionesFiltroDTO;
+import com.is.inventarioti.SInventarioTi.entity.Asignacion;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
+
+import java.time.LocalDate;
+import java.util.List;
+
+public interface AsignacionRepository extends JpaRepository<Asignacion, Integer> {
+
+    @Query("SELECT new com.is.inventarioti.SInventarioTi.Dto.AsignacionesFiltroDTO( " +
+            "a.id, " +
+            "CAST(a.fechaEntrega AS string), " +
+            "CAST(a.fechaDevolucion AS string), " +
+            "a.estadoAsignacion, " +
+            "a.actaFirmadaPath, " +
+            "a.actaDevolucionPath, " +
+            "e.codigoInventario, " +
+            "ma.nombre, " +
+            "mo.nombre, " +
+            "emp.nombres, " +
+            "emp.apellidos, " +
+            "s.nombre) " +
+            "FROM Asignacion a " +
+            "JOIN a.equipo e " +
+            "JOIN e.marca ma " +
+            "JOIN e.modelo mo " +
+            "JOIN a.empleado emp " +
+            "JOIN e.sucursal s " +
+            "WHERE (:sucursal IS NULL OR s.id = :sucursal) " +
+            "AND (:empleado IS NULL OR emp.id = :empleado) " +
+            "AND (:equipo IS NULL OR e.id = :equipo) " +
+            "AND (:estado IS NULL OR a.estadoAsignacion = :estado) " +
+            "AND (:fechaDesde IS NULL OR a.fechaEntrega >= :fechaDesde) " +
+            "AND (:fechaHasta IS NULL OR a.fechaEntrega <= :fechaHasta) " +
+            "ORDER BY a.estadoAsignacion ASC, a.fechaEntrega DESC")
+    List<AsignacionesFiltroDTO> filtroListarAsignaciones(
+            @Param("sucursal") Integer sucursalId,
+            @Param("empleado") Integer empleadoId,
+            @Param("equipo") Integer equipoId,
+            @Param("estado") String estado,
+            @Param("fechaDesde") LocalDate fechaDesde,
+            @Param("fechaHasta") LocalDate fechaHasta
+    );
+
+}
