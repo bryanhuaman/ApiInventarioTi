@@ -45,6 +45,7 @@ public class SucursalService {
                 .orElseThrow(() -> new RuntimeException("Sucursal no encontrada"));
     }
 
+    @Transactional
     public Sucursal update(Integer id, Map<String, Object> payload) {
         Sucursal sucursal = findById(id);
 

@@ -3,11 +3,14 @@ package com.is.inventarioti.SInventarioTi.dao;
 import com.is.inventarioti.SInventarioTi.Dto.EmpleadoDTO;
 import com.is.inventarioti.SInventarioTi.Dto.FiltroEmpleadoDTO;
 import com.is.inventarioti.SInventarioTi.entity.Empleado;
+import com.is.inventarioti.SInventarioTi.enums.EstadoEmpleado;
+import com.is.inventarioti.SInventarioTi.response.EmpleadoResponse;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
 import java.util.List;
+import java.util.Optional;
 
 public interface EmpleadoRepository extends JpaRepository<Empleado, Integer> {
 
@@ -31,7 +34,7 @@ public interface EmpleadoRepository extends JpaRepository<Empleado, Integer> {
             @Param("sucursalId") Integer sucursalId,
             @Param("areaId") Integer areaId,
             @Param("cargoId") Integer cargoId,
-            @Param("estado") String estado,
+            @Param("estado") EstadoEmpleado estado,
             @Param("texto") String texto
     );
 
@@ -41,4 +44,14 @@ public interface EmpleadoRepository extends JpaRepository<Empleado, Integer> {
             "ORDER BY e.apellidos ASC")
     List<EmpleadoDTO> findEmpleadosActivos();
 
+    Optional<Empleado> findByDni(String dni);
+
+    boolean existsEmpleadoByDni(String dni);
+
+
+    Empleado findEmpleadosById(Integer id);
+
+    Optional<Empleado> findById(Integer id);
+
+    List<EmpleadoDTO> findEmpleadosByEstadoAndSucursalIdOrderByApellidos(EstadoEmpleado estado, Integer sucursalId);
 }

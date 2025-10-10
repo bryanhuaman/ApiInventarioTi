@@ -1,11 +1,13 @@
 package com.is.inventarioti.SInventarioTi.service;
 
 import com.is.inventarioti.SInventarioTi.Dto.CargoDTO;
+import com.is.inventarioti.SInventarioTi.Dto.ModeloDTO;
 import com.is.inventarioti.SInventarioTi.dao.AreaRepository;
 import com.is.inventarioti.SInventarioTi.dao.CargoRepository;
 import com.is.inventarioti.SInventarioTi.entity.Area;
 import com.is.inventarioti.SInventarioTi.entity.Cargo;
 import com.is.inventarioti.SInventarioTi.enums.EstadoCargo;
+import com.is.inventarioti.SInventarioTi.enums.EstadoModelo;
 import jakarta.transaction.Transactional;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -39,6 +41,7 @@ public class CargoService {
                 .orElseThrow(() -> new RuntimeException("Cargo no encontrado"));
     }
 
+    @Transactional
     public Cargo update(Integer id, Map<String, Object> payload) {
         Cargo cargo = findById(id);
 
@@ -53,6 +56,10 @@ public class CargoService {
         }
 
         return cargoRepository.save(cargo);
+    }
+
+    public List<CargoDTO> obtenerCargosPorArea(int areaId) {
+        return cargoRepository.findByAreaIdAndEstadoOrderByNombreAsc(areaId, EstadoCargo.Activo);
     }
 
 }

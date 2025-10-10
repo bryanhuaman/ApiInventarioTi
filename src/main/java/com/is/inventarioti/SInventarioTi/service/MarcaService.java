@@ -38,6 +38,7 @@ public class MarcaService {
                 .orElseThrow(() -> new RuntimeException("Marca no encontrada"));
     }
 
+    @Transactional
     public Marca update(Integer id, Map<String, Object> payload) {
         Marca marca = findById(id);
 

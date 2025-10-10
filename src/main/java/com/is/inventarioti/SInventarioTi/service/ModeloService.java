@@ -34,6 +34,7 @@ public class ModeloService {
                 .orElseThrow(() -> new RuntimeException("Modelo no encontrado"));
     }
 
+    @Transactional
     public Modelo update(Integer id, Map<String, Object> payload) {
         Modelo modelo = findById(id);
 
@@ -48,5 +49,9 @@ public class ModeloService {
         }
 
         return modeloRepository.save(modelo);
+    }
+
+    public List<ModeloDTO> obtenerModelosActivosPorMarca(int marcaId) {
+        return modeloRepository.findByMarcaIdAndEstadoOrderByNombreAsc(marcaId, EstadoModelo.Activo);
     }
 }

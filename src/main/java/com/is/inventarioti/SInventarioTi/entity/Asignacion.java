@@ -1,5 +1,6 @@
 package com.is.inventarioti.SInventarioTi.entity;
 
+import com.is.inventarioti.SInventarioTi.enums.EstadoAsignacion;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -24,7 +25,8 @@ public class Asignacion {
     @Column(name = "fecha_devolucion")
     private LocalDate fechaDevolucion;
     @Column(name = "estado_asignacion")
-    private String estadoAsignacion;
+    @Enumerated(EnumType.STRING)
+    private EstadoAsignacion estadoAsignacion;
     @Column(name = "observaciones_entrega")
     private String observacionesEntrega;
     @Column(name = "observaciones_devolucion")

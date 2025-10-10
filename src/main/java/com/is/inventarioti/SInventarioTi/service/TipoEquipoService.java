@@ -34,6 +34,7 @@ public class TipoEquipoService {
                 .orElseThrow(() -> new RuntimeException("Tipo de equipo no encontrado"));
     }
 
+    @Transactional
     public TipoEquipo update(Integer id, Map<String, Object> payload) {
         TipoEquipo tipo = findById(id);
 

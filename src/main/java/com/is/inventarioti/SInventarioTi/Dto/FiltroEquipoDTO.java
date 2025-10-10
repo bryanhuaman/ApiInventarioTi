@@ -1,7 +1,9 @@
 package com.is.inventarioti.SInventarioTi.Dto;
 
+import com.is.inventarioti.SInventarioTi.enums.EstadoEquipo;
 import lombok.AllArgsConstructor;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 @Data
 @AllArgsConstructor

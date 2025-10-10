@@ -1,6 +1,8 @@
 package com.is.inventarioti.SInventarioTi.entity;
 
 
+import com.is.inventarioti.SInventarioTi.enums.EstadoEquipo;
+import com.is.inventarioti.SInventarioTi.enums.EstadoTipoAdquisicion;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -21,14 +23,14 @@ public class Equipo {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
-    @Column(name = "codigo_inventario")
+    @Column(name = "codigo_inventario", nullable = false, unique = true)
     private String codigoInventario;
-    @Column(name = "numero_serie")
+    @Column(name = "numero_serie", nullable = false, unique = true)
     private String numeroSerie;
     @Column(name = "caracteristicas")
     private String caracteristicas;
-    @Column(name = "tipo_adquisicion")
-    private String tipoAdquisicion;
+    @Enumerated(EnumType.STRING)
+    private EstadoTipoAdquisicion tipoAdquisicion;
     @Column(name = "fecha_adquisicion")
     private LocalDate fechaAdquisicion;
     @Column(name = "proveedor")

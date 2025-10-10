@@ -6,17 +6,16 @@ import jakarta.transaction.Transactional;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
+@AllArgsConstructor
 public class RolService {
 
     private final RolRepository rolRepository;
 
-    public RolService(RolRepository rolRepository) {
-        this.rolRepository = rolRepository;
-    }
 
-    @Transactional
-    public Rol registrarRol(Rol rol){
-        return rolRepository.save(rol);
+    public List<Rol> obtenerRoles() {
+        return rolRepository.findAllByOrderByNombreRolAsc();
     }
 }

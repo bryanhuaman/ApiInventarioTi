@@ -1,5 +1,6 @@
 package com.is.inventarioti.SInventarioTi.Dto;
 
+import com.is.inventarioti.SInventarioTi.enums.EstadoAsignacion;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 
@@ -9,7 +10,7 @@ public class AsignacionesFiltroDTO {
     private Integer idAsignacion;
     private String fechaEntrega;
     private String fechaDevolucion;
-    private String estadoAsignacion;
+    private EstadoAsignacion estadoAsignacion;
     private String actaFirmadaPath;
     private String actaDevolucionPath;
     private String codigoInventario;

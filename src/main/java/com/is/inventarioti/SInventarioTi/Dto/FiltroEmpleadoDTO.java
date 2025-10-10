@@ -1,5 +1,6 @@
 package com.is.inventarioti.SInventarioTi.Dto;
 
+import com.is.inventarioti.SInventarioTi.enums.EstadoEmpleado;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 
@@ -10,7 +11,7 @@ public class FiltroEmpleadoDTO {
     private String dni;
     private String nombres;
     private String apellidos;
-    private String estado;
+    private EstadoEmpleado estado;
     private String cargoNombre;
     private String areaNombre;
     private String sucursalNombre;

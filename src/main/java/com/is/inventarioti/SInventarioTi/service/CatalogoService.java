@@ -3,6 +3,7 @@ package com.is.inventarioti.SInventarioTi.service;
 import com.is.inventarioti.SInventarioTi.dao.*;
 import com.is.inventarioti.SInventarioTi.entity.*;
 import com.is.inventarioti.SInventarioTi.enums.*;
+import jakarta.transaction.Transactional;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -19,6 +20,7 @@ public class CatalogoService {
     private final CargoRepository cargoRepository;
     private final TipoEquipoRepository tipoEquipoRepository;
 
+    @Transactional
     public void cambiarEstado(String action,Integer id, String type) {
         String estado = action.equalsIgnoreCase("desactivate") ? "Inactivo" : "Activo";
 
@@ -51,6 +53,7 @@ public class CatalogoService {
         }
     }
 
+    @Transactional
     public void agregarElemento(String catalogo, Map<String, Object> data) {
         switch (catalogo) {
             case "tipo":

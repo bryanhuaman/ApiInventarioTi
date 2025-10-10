@@ -4,12 +4,14 @@ import com.is.inventarioti.SInventarioTi.Dto.EquipoDTO;
 import com.is.inventarioti.SInventarioTi.Dto.EquipoDashboardDTO;
 import com.is.inventarioti.SInventarioTi.Dto.FiltroEquipoDTO;
 import com.is.inventarioti.SInventarioTi.entity.Equipo;
+import com.is.inventarioti.SInventarioTi.enums.EstadoEquipo;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Optional;
 
 public interface EquipoRepository extends JpaRepository<Equipo, Integer> {
 
@@ -67,5 +69,19 @@ public interface EquipoRepository extends JpaRepository<Equipo, Integer> {
 
     @Query("SELECT COUNT(e.id) FROM Equipo e WHERE e.estado = 'Disponible' AND (:idSucursal IS NULL OR e.sucursal.id = :idSucursal)")
     long contarEquiposDisponibles(@Param("idSucursal") Long idSucursal);
+
+    boolean existsEquipoByCodigoInventario(String codigoInventario);
+    boolean existsEquipoByNumeroSerie(String numeroSerie);
+
+    Equipo findEquipoById(Integer idEquipo);
+
+    @Query("""
+        SELECT e FROM Equipo e
+        JOIN FETCH e.marca ma
+        JOIN FETCH e.modelo mo
+        WHERE e.estado = 'Disponible' AND e.sucursal.id = :idSucursal
+        ORDER BY e.codigoInventario
+    """)
+    List<Equipo> obtenerEquiposDisponiblesPorSucursal(@Param("idSucursal") Integer idSucursal);
 
 }

@@ -37,6 +37,7 @@ public class AreaService {
                 .orElseThrow(() -> new RuntimeException("Área no encontrada"));
     }
 
+    @Transactional
     public Area update(Integer id, Map<String, Object> payload) {
         Area area = findById(id);
 

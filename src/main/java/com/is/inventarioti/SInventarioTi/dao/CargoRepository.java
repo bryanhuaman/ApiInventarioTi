@@ -1,8 +1,10 @@
 package com.is.inventarioti.SInventarioTi.dao;
 
 import com.is.inventarioti.SInventarioTi.Dto.CargoDTO;
+import com.is.inventarioti.SInventarioTi.entity.Area;
 import com.is.inventarioti.SInventarioTi.entity.Cargo;
 import com.is.inventarioti.SInventarioTi.enums.EstadoCargo;
+import com.is.inventarioti.SInventarioTi.enums.EstadoModelo;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 
@@ -17,4 +19,6 @@ public interface CargoRepository extends JpaRepository<Cargo, Integer> {
 
 
     List<CargoDTO> findAllByEstadoOrderByNombreAsc(EstadoCargo estado);
+
+    List<CargoDTO> findByAreaIdAndEstadoOrderByNombreAsc(int areaId, EstadoCargo estado);
 }

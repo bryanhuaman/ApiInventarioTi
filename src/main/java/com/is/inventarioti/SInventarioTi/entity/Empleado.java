@@ -2,6 +2,7 @@ package com.is.inventarioti.SInventarioTi.entity;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
+import com.is.inventarioti.SInventarioTi.enums.EstadoEmpleado;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -25,7 +26,8 @@ public class Empleado {
     private String nombres;
     private String apellidos;
 
-    private String estado;
+    @Enumerated(EnumType.STRING)
+    private EstadoEmpleado estado = EstadoEmpleado.Activo;
 
     @ManyToOne
     @JoinColumn(name = "id_sucursal")
