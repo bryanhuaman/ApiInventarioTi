@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  app:
+    build: .
+    ports:
+      - "8081:8081"
+    depends_on:
+      - db
+    environment:
+      - spring.datasource.url=jdbc:mysql://db:3306/inventario_ti
+      - spring.datasource.username=root
+      - spring.datasource.password=
+
+
+  db:
+    image: mysql:8.0
+    ports:
+      - "3306:3306"
+    environment:
+        - MYSQL_ALLOW_EMPTY_PASSWORD= "yes"
+        - MYSQL_DATABASE=inventario_ti
+    volumes:
+      - db_data:/var/lib/mysql
+      # ¡Esta es la nueva línea! Monta tu script de inicialización
+      - ./init-db:/docker-entrypoint-initdb.d
+
+volumes:
+  db_data:
